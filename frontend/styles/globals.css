@@ -5,113 +5,113 @@
 
 :root {
   --radius: 0.625rem;
-  /* Pastel background with subtle lavender tint */
-  --background: oklch(0.98 0.02 280);
-  --foreground: oklch(0.15 0.02 280);
-  --card: oklch(0.95 0.03 280);
-  --card-foreground: oklch(0.15 0.02 280);
-  --popover: oklch(0.95 0.03 280);
-  --popover-foreground: oklch(0.15 0.02 280);
-  /* Soft pastel purple primary */
-  --primary: oklch(0.7 0.08 280);
-  --primary-foreground: oklch(0.98 0.01 280);
-  --secondary: oklch(0.92 0.04 280);
-  --secondary-foreground: oklch(0.25 0.02 280);
-  --muted: oklch(0.94 0.03 280);
-  --muted-foreground: oklch(0.5 0.03 280);
-  /* Soft pastel pink accent */
-  --accent: oklch(0.85 0.06 330);
-  --accent-foreground: oklch(0.98 0.01 280);
+  /* Clean background with subtle blue tint */
+  --background: oklch(0.98 0.02 250);
+  --foreground: oklch(0.15 0.02 250);
+  --card: oklch(0.95 0.03 250);
+  --card-foreground: oklch(0.15 0.02 250);
+  --popover: oklch(0.95 0.03 250);
+  --popover-foreground: oklch(0.15 0.02 250);
+  /* Razorpay blue primary */
+  --primary: oklch(0.7 0.12 250);
+  --primary-foreground: oklch(0.98 0.01 250);
+  --secondary: oklch(0.92 0.04 250);
+  --secondary-foreground: oklch(0.25 0.02 250);
+  --muted: oklch(0.94 0.03 250);
+  --muted-foreground: oklch(0.5 0.03 250);
+  /* Light blue accent */
+  --accent: oklch(0.85 0.08 240);
+  --accent-foreground: oklch(0.98 0.01 250);
   --destructive: oklch(0.65 0.12 20);
-  --border: oklch(0.88 0.02 280);
-  --input: oklch(0.92 0.03 280);
-  --ring: oklch(0.6 0.05 280);
-  /* Pastel chat theme colors */
-  --chat-bubble-user: oklch(0.75 0.06 280);
-  --chat-bubble-user-text: oklch(0.98 0.01 280);
-  --chat-bubble-assistant: oklch(0.92 0.04 300);
-  --chat-bubble-assistant-text: oklch(0.25 0.02 280);
-  --chat-bubble-assistant-border: oklch(0.8 0.03 280 / 0.3);
-  --chat-input-bg: oklch(0.95 0.02 280);
-  --chat-input-border: oklch(0.85 0.02 280);
-  --chat-input-text: oklch(0.15 0.02 280);
-  --chat-input-placeholder: oklch(0.5 0.03 280 / 0.7);
+  --border: oklch(0.88 0.02 250);
+  --input: oklch(0.92 0.03 250);
+  --ring: oklch(0.6 0.08 250);
+  /* Blue chat theme colors */
+  --chat-bubble-user: oklch(0.75 0.12 240);
+  --chat-bubble-user-text: oklch(0.98 0.01 250);
+  --chat-bubble-assistant: oklch(0.92 0.04 250);
+  --chat-bubble-assistant-text: oklch(0.25 0.02 250);
+  --chat-bubble-assistant-border: oklch(0.8 0.03 250 / 0.3);
+  --chat-input-bg: oklch(0.95 0.02 250);
+  --chat-input-border: oklch(0.85 0.02 250);
+  --chat-input-text: oklch(0.15 0.02 250);
+  --chat-input-placeholder: oklch(0.5 0.03 250 / 0.7);
   --connection-success: oklch(0.7 0.08 140);
   --connection-warning: oklch(0.8 0.06 60);
   --connection-error: oklch(0.7 0.08 20);
-  /* Pastel BarVisualizer colors */
-  --barvisualizer-active: oklch(0.7 0.06 280);
-  --barvisualizer-inactive: oklch(0.85 0.03 280 / 0.4);
-  --barvisualizer-muted: oklch(0.9 0.02 280);
-  --chart-1: oklch(0.75 0.06 280);
-  --chart-2: oklch(0.8 0.05 320);
-  --chart-3: oklch(0.7 0.05 200);
-  --chart-4: oklch(0.85 0.04 80);
-  --chart-5: oklch(0.78 0.05 40);
-  /* Pastel sidebar colors */
-  --sidebar: oklch(0.92 0.03 280);
-  --sidebar-foreground: oklch(0.25 0.02 280);
-  --sidebar-primary: oklch(0.7 0.08 280);
-  --sidebar-primary-foreground: oklch(0.98 0.01 280);
-  --sidebar-accent: oklch(0.9 0.03 280);
-  --sidebar-accent-foreground: oklch(0.25 0.02 280);
-  --sidebar-border: oklch(0.85 0.02 280);
-  --sidebar-ring: oklch(0.6 0.05 280);
+  /* Blue BarVisualizer colors */
+  --barvisualizer-active: oklch(0.7 0.12 250);
+  --barvisualizer-inactive: oklch(0.85 0.03 250 / 0.4);
+  --barvisualizer-muted: oklch(0.9 0.02 250);
+  --chart-1: oklch(0.75 0.12 250);
+  --chart-2: oklch(0.8 0.08 260);
+  --chart-3: oklch(0.7 0.10 240);
+  --chart-4: oklch(0.85 0.04 280);
+  --chart-5: oklch(0.78 0.06 220);
+  /* Blue sidebar colors */
+  --sidebar: oklch(0.92 0.03 250);
+  --sidebar-foreground: oklch(0.25 0.02 250);
+  --sidebar-primary: oklch(0.7 0.12 250);
+  --sidebar-primary-foreground: oklch(0.98 0.01 250);
+  --sidebar-accent: oklch(0.9 0.04 250);
+  --sidebar-accent-foreground: oklch(0.25 0.02 250);
+  --sidebar-border: oklch(0.85 0.02 250);
+  --sidebar-ring: oklch(0.6 0.08 250);
 }
 
 .dark {
-  /* Dark pastel background with deeper lavender tint */
-  --background: oklch(0.15 0.02 280);
-  --foreground: oklch(0.92 0.01 280);
-  --card: oklch(0.2 0.03 280);
-  --card-foreground: oklch(0.92 0.01 280);
-  --popover: oklch(0.2 0.03 280);
-  --popover-foreground: oklch(0.92 0.01 280);
-  /* Darker pastel purple primary */
-  --primary: oklch(0.6 0.08 280);
-  --primary-foreground: oklch(0.98 0.01 280);
-  --secondary: oklch(0.25 0.04 280);
-  --secondary-foreground: oklch(0.85 0.01 280);
-  --muted: oklch(0.2 0.03 280);
-  --muted-foreground: oklch(0.65 0.03 280);
-  /* Darker pastel pink accent */
-  --accent: oklch(0.7 0.06 330);
-  --accent-foreground: oklch(0.98 0.01 280);
+  /* Dark background with deeper blue tint */
+  --background: oklch(0.15 0.02 250);
+  --foreground: oklch(0.92 0.01 250);
+  --card: oklch(0.2 0.03 250);
+  --card-foreground: oklch(0.92 0.01 250);
+  --popover: oklch(0.2 0.03 250);
+  --popover-foreground: oklch(0.92 0.01 250);
+  /* Darker blue primary */
+  --primary: oklch(0.6 0.12 250);
+  --primary-foreground: oklch(0.98 0.01 250);
+  --secondary: oklch(0.25 0.04 250);
+  --secondary-foreground: oklch(0.85 0.01 250);
+  --muted: oklch(0.2 0.03 250);
+  --muted-foreground: oklch(0.65 0.03 250);
+  /* Darker blue accent */
+  --accent: oklch(0.7 0.08 240);
+  --accent-foreground: oklch(0.98 0.01 250);
   --destructive: oklch(0.6 0.12 20);
-  --border: oklch(0.3 0.02 280 / 0.3);
-  --input: oklch(0.25 0.03 280);
-  --ring: oklch(0.5 0.05 280);
-  /* Pastel chat theme colors for dark mode */
-  --chat-bubble-user: oklch(0.55 0.06 280);
-  --chat-bubble-user-text: oklch(0.98 0.01 280);
-  --chat-bubble-assistant: oklch(0.25 0.05 300);
-  --chat-bubble-assistant-text: oklch(0.85 0.01 280);
-  --chat-bubble-assistant-border: oklch(0.4 0.03 280 / 0.3);
-  --chat-input-bg: oklch(0.2 0.03 280);
-  --chat-input-border: oklch(0.35 0.02 280);
-  --chat-input-text: oklch(0.92 0.01 280);
-  --chat-input-placeholder: oklch(0.65 0.03 280 / 0.7);
+  --border: oklch(0.3 0.02 250 / 0.3);
+  --input: oklch(0.25 0.03 250);
+  --ring: oklch(0.5 0.08 250);
+  /* Blue chat theme colors for dark mode */
+  --chat-bubble-user: oklch(0.55 0.12 240);
+  --chat-bubble-user-text: oklch(0.98 0.01 250);
+  --chat-bubble-assistant: oklch(0.25 0.05 250);
+  --chat-bubble-assistant-text: oklch(0.85 0.01 250);
+  --chat-bubble-assistant-border: oklch(0.4 0.03 250 / 0.3);
+  --chat-input-bg: oklch(0.2 0.03 250);
+  --chat-input-border: oklch(0.35 0.02 250);
+  --chat-input-text: oklch(0.92 0.01 250);
+  --chat-input-placeholder: oklch(0.65 0.03 250 / 0.7);
   --connection-success: oklch(0.6 0.08 140);
   --connection-warning: oklch(0.7 0.06 60);
   --connection-error: oklch(0.6 0.08 20);
-  /* Pastel BarVisualizer colors for dark mode */
-  --barvisualizer-active: oklch(0.6 0.06 280);
-  --barvisualizer-inactive: oklch(0.35 0.04 280 / 0.4);
-  --barvisualizer-muted: oklch(0.28 0.03 280);
-  --chart-1: oklch(0.6 0.06 280);
-  --chart-2: oklch(0.65 0.05 320);
-  --chart-3: oklch(0.55 0.05 200);
-  --chart-4: oklch(0.7 0.04 80);
-  --chart-5: oklch(0.62 0.05 40);
-  /* Pastel sidebar colors for dark mode */
-  --sidebar: oklch(0.2 0.03 280);
-  --sidebar-foreground: oklch(0.85 0.01 280);
-  --sidebar-primary: oklch(0.6 0.08 280);
-  --sidebar-primary-foreground: oklch(0.98 0.01 280);
-  --sidebar-accent: oklch(0.25 0.03 280);
-  --sidebar-accent-foreground: oklch(0.85 0.01 280);
-  --sidebar-border: oklch(0.35 0.02 280);
-  --sidebar-ring: oklch(0.5 0.05 280);
+  /* Blue BarVisualizer colors for dark mode */
+  --barvisualizer-active: oklch(0.6 0.12 250);
+  --barvisualizer-inactive: oklch(0.35 0.04 250 / 0.4);
+  --barvisualizer-muted: oklch(0.28 0.03 250);
+  --chart-1: oklch(0.6 0.12 250);
+  --chart-2: oklch(0.65 0.08 260);
+  --chart-3: oklch(0.55 0.10 240);
+  --chart-4: oklch(0.7 0.04 280);
+  --chart-5: oklch(0.62 0.06 220);
+  /* Blue sidebar colors for dark mode */
+  --sidebar: oklch(0.2 0.03 250);
+  --sidebar-foreground: oklch(0.85 0.01 250);
+  --sidebar-primary: oklch(0.6 0.12 250);
+  --sidebar-primary-foreground: oklch(0.98 0.01 250);
+  --sidebar-accent: oklch(0.25 0.04 250);
+  --sidebar-accent-foreground: oklch(0.85 0.01 250);
+  --sidebar-border: oklch(0.35 0.02 250);
+  --sidebar-ring: oklch(0.5 0.08 250);
 }
 
 @theme inline {

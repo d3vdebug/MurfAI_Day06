@@ -1,0 +1,24 @@
+{
+    "name": "Mohan",
+    "company": "ABC",
+    "email": "Mohan@gmail.com",
+    "role": "CEO",
+    "use_case": "Accepting payments from clients for services",
+    "team_size": "100+",
+    "timeline": "within a week",
+    "timestamp": "2025-11-26T00:22:25.449221",
+    "filename": "razorpay_lead_ABC_Mohan_20251126_002225.json",
+    "lead_source": "Razorpay SDR Voice Agent",
+    "company_info": {
+        "name": "Razorpay",
+        "about": "Razorpay is a payments and financial solutions platform that helps businesses accept, process and disburse payments across multiple channels (cards, UPI, wallets, netbanking and more).",
+        "products": [
+            "Payments (Payment Gateway)",
+            "Subscriptions",
+            "Invoices & Payment Links",
+            "RazorpayX (Payouts & Business Banking)",
+            "POS & QR"
+        ],
+        "pricing": "Razorpay uses simple pay-as-you-go pricing for the standard gateway. Merchant fees typically vary by product and can range roughly between ~1.5% to 3.5% depending on payment method, plan and merchant profile. Enterprise plans are custom-priced."
+    }
+}

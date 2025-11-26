@@ -80,7 +80,7 @@ export const ChatEntry = ({
             'max-w-[85%] md:max-w-[75%] rounded-2xl px-4 py-3 shadow-sm transition-all duration-200',
             'hover:shadow-md hover:scale-[1.02]',
             messageOrigin === 'local' 
-              ? 'bg-gradient-to-br from-pink-300 to-purple-300 text-gray-800 ml-auto shadow-lg' 
+              ? 'bg-gradient-to-br from-blue-300 to-blue-500 text-white ml-auto shadow-lg' 
               : 'bg-chat-bubble-assistant border border-chat-bubble-assistant-border text-chat-bubble-assistant-text mr-auto'
           )}
         >

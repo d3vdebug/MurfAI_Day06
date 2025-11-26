@@ -25,7 +25,7 @@ export default function WelcomeModeButtons({ onStartMode }: WelcomeModeButtonsPr
           variant="primary" 
           size="lg" 
           onClick={handleGetStarted}
-          className="w-full h-12 text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-r from-pink-300 via-purple-300 to-violet-300 hover:from-pink-400 hover:via-purple-400 hover:to-violet-400 group relative overflow-hidden hover:scale-105 text-gray-800 hover:text-gray-900"
+          className="w-full h-12 text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-r from-blue-300 via-blue-400 to-blue-500 hover:from-blue-400 hover:via-blue-500 hover:to-blue-600 group relative overflow-hidden hover:scale-105 text-white hover:text-white"
         >
           <div className="flex items-center justify-center gap-3">
             <div className="relative">
