@@ -5,113 +5,113 @@
 
 :root {
   --radius: 0.625rem;
-  /* Clean background with subtle blue tint */
-  --background: oklch(0.98 0.02 250);
-  --foreground: oklch(0.15 0.02 250);
-  --card: oklch(0.95 0.03 250);
-  --card-foreground: oklch(0.15 0.02 250);
-  --popover: oklch(0.95 0.03 250);
-  --popover-foreground: oklch(0.15 0.02 250);
-  /* Razorpay blue primary */
-  --primary: oklch(0.7 0.12 250);
-  --primary-foreground: oklch(0.98 0.01 250);
-  --secondary: oklch(0.92 0.04 250);
-  --secondary-foreground: oklch(0.25 0.02 250);
-  --muted: oklch(0.94 0.03 250);
-  --muted-foreground: oklch(0.5 0.03 250);
-  /* Light blue accent */
-  --accent: oklch(0.85 0.08 240);
-  --accent-foreground: oklch(0.98 0.01 250);
+  /* Clean background with subtle green tint */
+  --background: oklch(0.98 0.02 140);
+  --foreground: oklch(0.15 0.02 140);
+  --card: oklch(0.95 0.03 140);
+  --card-foreground: oklch(0.15 0.02 140);
+  --popover: oklch(0.95 0.03 140);
+  --popover-foreground: oklch(0.15 0.02 140);
+  /* Indian Bank green primary */
+  --primary: oklch(0.7 0.12 140);
+  --primary-foreground: oklch(0.98 0.01 140);
+  --secondary: oklch(0.92 0.04 140);
+  --secondary-foreground: oklch(0.25 0.02 140);
+  --muted: oklch(0.94 0.03 140);
+  --muted-foreground: oklch(0.5 0.03 140);
+  /* Light green accent */
+  --accent: oklch(0.85 0.08 120);
+  --accent-foreground: oklch(0.98 0.01 140);
   --destructive: oklch(0.65 0.12 20);
-  --border: oklch(0.88 0.02 250);
-  --input: oklch(0.92 0.03 250);
-  --ring: oklch(0.6 0.08 250);
-  /* Blue chat theme colors */
-  --chat-bubble-user: oklch(0.75 0.12 240);
-  --chat-bubble-user-text: oklch(0.98 0.01 250);
-  --chat-bubble-assistant: oklch(0.92 0.04 250);
-  --chat-bubble-assistant-text: oklch(0.25 0.02 250);
-  --chat-bubble-assistant-border: oklch(0.8 0.03 250 / 0.3);
-  --chat-input-bg: oklch(0.95 0.02 250);
-  --chat-input-border: oklch(0.85 0.02 250);
-  --chat-input-text: oklch(0.15 0.02 250);
-  --chat-input-placeholder: oklch(0.5 0.03 250 / 0.7);
+  --border: oklch(0.88 0.02 140);
+  --input: oklch(0.92 0.03 140);
+  --ring: oklch(0.6 0.08 140);
+  /* Green chat theme colors */
+  --chat-bubble-user: oklch(0.75 0.12 120);
+  --chat-bubble-user-text: oklch(0.98 0.01 140);
+  --chat-bubble-assistant: oklch(0.92 0.04 140);
+  --chat-bubble-assistant-text: oklch(0.25 0.02 140);
+  --chat-bubble-assistant-border: oklch(0.8 0.03 140 / 0.3);
+  --chat-input-bg: oklch(0.95 0.02 140);
+  --chat-input-border: oklch(0.85 0.02 140);
+  --chat-input-text: oklch(0.15 0.02 140);
+  --chat-input-placeholder: oklch(0.5 0.03 140 / 0.7);
   --connection-success: oklch(0.7 0.08 140);
   --connection-warning: oklch(0.8 0.06 60);
   --connection-error: oklch(0.7 0.08 20);
-  /* Blue BarVisualizer colors */
-  --barvisualizer-active: oklch(0.7 0.12 250);
-  --barvisualizer-inactive: oklch(0.85 0.03 250 / 0.4);
-  --barvisualizer-muted: oklch(0.9 0.02 250);
-  --chart-1: oklch(0.75 0.12 250);
-  --chart-2: oklch(0.8 0.08 260);
-  --chart-3: oklch(0.7 0.10 240);
-  --chart-4: oklch(0.85 0.04 280);
-  --chart-5: oklch(0.78 0.06 220);
-  /* Blue sidebar colors */
-  --sidebar: oklch(0.92 0.03 250);
-  --sidebar-foreground: oklch(0.25 0.02 250);
-  --sidebar-primary: oklch(0.7 0.12 250);
-  --sidebar-primary-foreground: oklch(0.98 0.01 250);
-  --sidebar-accent: oklch(0.9 0.04 250);
-  --sidebar-accent-foreground: oklch(0.25 0.02 250);
-  --sidebar-border: oklch(0.85 0.02 250);
-  --sidebar-ring: oklch(0.6 0.08 250);
+  /* Green BarVisualizer colors */
+  --barvisualizer-active: oklch(0.7 0.12 140);
+  --barvisualizer-inactive: oklch(0.85 0.03 140 / 0.4);
+  --barvisualizer-muted: oklch(0.9 0.02 140);
+  --chart-1: oklch(0.75 0.12 140);
+  --chart-2: oklch(0.8 0.08 150);
+  --chart-3: oklch(0.7 0.10 120);
+  --chart-4: oklch(0.85 0.04 160);
+  --chart-5: oklch(0.78 0.06 110);
+  /* Green sidebar colors */
+  --sidebar: oklch(0.92 0.03 140);
+  --sidebar-foreground: oklch(0.25 0.02 140);
+  --sidebar-primary: oklch(0.7 0.12 140);
+  --sidebar-primary-foreground: oklch(0.98 0.01 140);
+  --sidebar-accent: oklch(0.9 0.04 140);
+  --sidebar-accent-foreground: oklch(0.25 0.02 140);
+  --sidebar-border: oklch(0.85 0.02 140);
+  --sidebar-ring: oklch(0.6 0.08 140);
 }
 
 .dark {
-  /* Dark background with deeper blue tint */
-  --background: oklch(0.15 0.02 250);
-  --foreground: oklch(0.92 0.01 250);
-  --card: oklch(0.2 0.03 250);
-  --card-foreground: oklch(0.92 0.01 250);
-  --popover: oklch(0.2 0.03 250);
-  --popover-foreground: oklch(0.92 0.01 250);
-  /* Darker blue primary */
-  --primary: oklch(0.6 0.12 250);
-  --primary-foreground: oklch(0.98 0.01 250);
-  --secondary: oklch(0.25 0.04 250);
-  --secondary-foreground: oklch(0.85 0.01 250);
-  --muted: oklch(0.2 0.03 250);
-  --muted-foreground: oklch(0.65 0.03 250);
-  /* Darker blue accent */
-  --accent: oklch(0.7 0.08 240);
-  --accent-foreground: oklch(0.98 0.01 250);
+  /* Dark background with deeper green tint */
+  --background: oklch(0.15 0.02 140);
+  --foreground: oklch(0.92 0.01 140);
+  --card: oklch(0.2 0.03 140);
+  --card-foreground: oklch(0.92 0.01 140);
+  --popover: oklch(0.2 0.03 140);
+  --popover-foreground: oklch(0.92 0.01 140);
+  /* Darker green primary */
+  --primary: oklch(0.6 0.12 140);
+  --primary-foreground: oklch(0.98 0.01 140);
+  --secondary: oklch(0.25 0.04 140);
+  --secondary-foreground: oklch(0.85 0.01 140);
+  --muted: oklch(0.2 0.03 140);
+  --muted-foreground: oklch(0.65 0.03 140);
+  /* Darker green accent */
+  --accent: oklch(0.7 0.08 120);
+  --accent-foreground: oklch(0.98 0.01 140);
   --destructive: oklch(0.6 0.12 20);
-  --border: oklch(0.3 0.02 250 / 0.3);
-  --input: oklch(0.25 0.03 250);
-  --ring: oklch(0.5 0.08 250);
-  /* Blue chat theme colors for dark mode */
-  --chat-bubble-user: oklch(0.55 0.12 240);
-  --chat-bubble-user-text: oklch(0.98 0.01 250);
-  --chat-bubble-assistant: oklch(0.25 0.05 250);
-  --chat-bubble-assistant-text: oklch(0.85 0.01 250);
-  --chat-bubble-assistant-border: oklch(0.4 0.03 250 / 0.3);
-  --chat-input-bg: oklch(0.2 0.03 250);
-  --chat-input-border: oklch(0.35 0.02 250);
-  --chat-input-text: oklch(0.92 0.01 250);
-  --chat-input-placeholder: oklch(0.65 0.03 250 / 0.7);
+  --border: oklch(0.3 0.02 140 / 0.3);
+  --input: oklch(0.25 0.03 140);
+  --ring: oklch(0.5 0.08 140);
+  /* Green chat theme colors for dark mode */
+  --chat-bubble-user: oklch(0.55 0.12 120);
+  --chat-bubble-user-text: oklch(0.98 0.01 140);
+  --chat-bubble-assistant: oklch(0.25 0.05 140);
+  --chat-bubble-assistant-text: oklch(0.85 0.01 140);
+  --chat-bubble-assistant-border: oklch(0.4 0.03 140 / 0.3);
+  --chat-input-bg: oklch(0.2 0.03 140);
+  --chat-input-border: oklch(0.35 0.02 140);
+  --chat-input-text: oklch(0.92 0.01 140);
+  --chat-input-placeholder: oklch(0.65 0.03 140 / 0.7);
   --connection-success: oklch(0.6 0.08 140);
   --connection-warning: oklch(0.7 0.06 60);
   --connection-error: oklch(0.6 0.08 20);
-  /* Blue BarVisualizer colors for dark mode */
-  --barvisualizer-active: oklch(0.6 0.12 250);
-  --barvisualizer-inactive: oklch(0.35 0.04 250 / 0.4);
-  --barvisualizer-muted: oklch(0.28 0.03 250);
-  --chart-1: oklch(0.6 0.12 250);
-  --chart-2: oklch(0.65 0.08 260);
-  --chart-3: oklch(0.55 0.10 240);
-  --chart-4: oklch(0.7 0.04 280);
-  --chart-5: oklch(0.62 0.06 220);
-  /* Blue sidebar colors for dark mode */
-  --sidebar: oklch(0.2 0.03 250);
-  --sidebar-foreground: oklch(0.85 0.01 250);
-  --sidebar-primary: oklch(0.6 0.12 250);
-  --sidebar-primary-foreground: oklch(0.98 0.01 250);
-  --sidebar-accent: oklch(0.25 0.04 250);
-  --sidebar-accent-foreground: oklch(0.85 0.01 250);
-  --sidebar-border: oklch(0.35 0.02 250);
-  --sidebar-ring: oklch(0.5 0.08 250);
+  /* Green BarVisualizer colors for dark mode */
+  --barvisualizer-active: oklch(0.6 0.12 140);
+  --barvisualizer-inactive: oklch(0.35 0.04 140 / 0.4);
+  --barvisualizer-muted: oklch(0.28 0.03 140);
+  --chart-1: oklch(0.6 0.12 140);
+  --chart-2: oklch(0.65 0.08 150);
+  --chart-3: oklch(0.55 0.10 120);
+  --chart-4: oklch(0.7 0.04 160);
+  --chart-5: oklch(0.62 0.06 110);
+  /* Green sidebar colors for dark mode */
+  --sidebar: oklch(0.2 0.03 140);
+  --sidebar-foreground: oklch(0.85 0.01 140);
+  --sidebar-primary: oklch(0.6 0.12 140);
+  --sidebar-primary-foreground: oklch(0.98 0.01 140);
+  --sidebar-accent: oklch(0.25 0.04 140);
+  --sidebar-accent-foreground: oklch(0.85 0.01 140);
+  --sidebar-border: oklch(0.35 0.02 140);
+  --sidebar-ring: oklch(0.5 0.08 140);
 }
 
 @theme inline {

@@ -70,7 +70,7 @@ export function ChatInput({
     >
       <form
         onSubmit={handleSubmit}
-        className="flex grow items-end gap-3 p-2 bg-chat-input-bg/30 rounded-xl border border-chat-input-border/50"
+        className="flex grow items-end gap-3 p-3 bg-card/80 backdrop-blur-sm rounded-xl border border-border/50 shadow-sm"
       >
         <div className="flex-1 relative">
           <input
@@ -81,21 +81,19 @@ export function ChatInput({
             disabled={!chatOpen}
             placeholder="Type your message..."
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full h-10 px-4 pr-12 bg-background border border-chat-input-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 text-sm text-chat-input-text placeholder:text-chat-input-placeholder"
+            className="w-full h-10 px-4 pr-12 bg-transparent border-0 focus:outline-none focus:ring-0 transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 text-sm text-foreground placeholder:text-muted-foreground"
           />
-          <div className="absolute right-3 top-1/2 -translate-y-1/2">
-            <div className="w-2 h-2 bg-connection-success/40 rounded-full animate-pulse"></div>
-          </div>
+          
         </div>
         <Button
           size="lg"
           type="submit"
           disabled={isDisabled}
-          variant={isDisabled ? 'secondary' : 'primary'}
+          variant={isDisabled ? 'secondary' : 'default'}
           title={isSending ? 'Sending...' : 'Send message'}
           className={cn(
-            "h-10 px-6 transition-all duration-200 hover:scale-105",
-            !isDisabled && "shadow-lg hover:shadow-xl"
+            "h-10 px-6 transition-all duration-200 hover:scale-105 shadow-sm hover:shadow-md",
+            !isDisabled && "bg-primary hover:bg-primary/90"
           )}
         >
           {isSending ? (

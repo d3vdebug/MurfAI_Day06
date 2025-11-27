@@ -1,12 +1,12 @@
-# 💳 RAZORPAY SDR AGENT
 
 import logging
 import json
 import os
-import asyncio
 from datetime import datetime
-from typing import Annotated, Literal, Optional, List
+from typing import Annotated, Optional, List
 from dataclasses import dataclass, asdict
+import pymongo
+from pymongo import MongoClient
 
 
 
@@ -29,260 +29,264 @@ from livekit.plugins import murf, silero, google, deepgram, noise_cancellation
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
 
 logger = logging.getLogger("agent")
-load_dotenv(".env.local")
+# Load .env.local from the same directory as this script
+env_path = os.path.join(os.path.dirname(__file__), '..', '.env.local')
+load_dotenv(env_path)
 
 
 
-FAQ_FILE = "razorpay_faq.json"
-LEADS_DIR = "leads"
-
-
-def load_razorpay_knowledge_base():
-    """Loads Razorpay FAQ and company information."""
-    try:
-        path = os.path.join(os.path.dirname(__file__), FAQ_FILE)
-        if not os.path.exists(path):
-            print(f"⚠️ Razorpay FAQ file not found at {path}")
-            return ""
-        
-        with open(path, "r", encoding='utf-8') as f:
-            data = json.load(f)
+class MongoDBManager:
+    """MongoDB database manager for fraud detection cases."""
+    
+    def __init__(self):
+        self.client = None
+        self.db = None
+        self.collection = None
+        self._connect()
+    
+    def _connect(self):
+        """Establish connection to MongoDB Atlas."""
+        try:
+            mongodb_uri = os.getenv("MONGODB_URI")
+            if not mongodb_uri:
+                raise ValueError("MONGODB_URI environment variable not set")
             
-        # Extract FAQs and format them
-        faqs = data.get("faqs", [])
-        formatted_faqs = []
-        
-        for faq in faqs:
-            formatted_faqs.append({
-                "question": faq.get("question", ""),
-                "answer": faq.get("answer", "")
-            })
-        
-        return json.dumps(formatted_faqs, indent=2)
-        
-    except Exception as e:
-        print(f"⚠️ Error loading Razorpay FAQ: {e}")
-        return ""
+            self.client = MongoClient(mongodb_uri)
+            self.db = self.client[os.getenv("MONGODB_DB_NAME", "fraud_detection_db")]
+            self.collection = self.db[os.getenv("MONGODB_COLLECTION", "fraud_cases")]
+            
+            # Test connection
+            self.client.admin.command('ping')
+            print("[OK] Connected to MongoDB Atlas successfully")
+            
+        except Exception as e:
+            print(f"[ERROR] MongoDB connection failed: {e}")
+            print("[INFO] Make sure you have set up your MongoDB Atlas connection string in .env.local")
+            raise
+    
+    def seed_database(self):
+        """Creates sample fraud cases if collection is empty."""
+        try:
+            # Check if collection exists and has documents
+            if self.collection.count_documents({}) == 0:
+                sample_data = [
+                    {
+                        "userName": "Kevin",
+                        "securityIdentifier": "90902",
+                        "cardEnding": "4242",
+                        "transactionName": "ABC Industry",
+                        "transactionAmount": "$450.00",
+                        "transactionTime": "2:30 AM EST",
+                        "transactionSource": "abc.com",
+                        "case_status": "pending_review",
+                        "notes": "Automated flag: High value transaction."
+                    },
+                    {
+                        "userName": "Anna",
+                        "securityIdentifier": "89283",
+                        "cardEnding": "1199",
+                        "transactionName": "Unknown Crypto Exchange",
+                        "transactionAmount": "$2,100.00",
+                        "transactionTime": "4:15 AM PST",
+                        "transactionSource": "online_transfer",
+                        "case_status": "pending_review",
+                        "notes": "Automated flag: Unusual location."
+                    }
+                ]
+                
+                result = self.collection.insert_many(sample_data)
+                print(f"[OK] Database seeded with {len(result.inserted_ids)} sample records")
+            else:
+                print("[OK] Database already contains records, skipping seed")
+                
+        except Exception as e:
+            print(f"[ERROR] Error seeding database: {e}")
+    
+    def find_customer_by_name(self, name: str):
+        """Find customer by name (case-insensitive)."""
+        try:
+            # Case-insensitive search using regex
+            cursor = self.collection.find({"userName": {"$regex": f"^{name}$", "$options": "i"}})
+            return cursor.next() if cursor else None
+        except StopIteration:
+            return None
+        except Exception as e:
+            print(f"[ERROR] Error finding customer: {e}")
+            return None
+    
+    def update_case_status(self, user_name: str, status: str, notes: str):
+        """Update case status and notes for a customer."""
+        try:
+            result = self.collection.update_one(
+                {"userName": user_name},
+                {
+                    "$set": {
+                        "case_status": status,
+                        "notes": notes,
+                        "updated_at": datetime.utcnow()
+                    }
+                }
+            )
+            return result.modified_count > 0
+        except Exception as e:
+            print(f"[ERROR] Error updating case: {e}")
+            return False
+    
+    def get_case_by_name(self, name: str):
+        """Get complete case information by name."""
+        try:
+            cursor = self.collection.find({"userName": {"$regex": f"^{name}$", "$options": "i"}})
+            return cursor.next() if cursor else None
+        except StopIteration:
+            return None
+        except Exception as e:
+            print(f"[ERROR] Error getting case: {e}")
+            return None
 
-# Company information
-COMPANY_INFO = {
-    "name": "Razorpay",
-    "about": "Razorpay is a payments and financial solutions platform that helps businesses accept, process and disburse payments across multiple channels (cards, UPI, wallets, netbanking and more).",
-    "products": [
-        "Payments (Payment Gateway)",
-        "Subscriptions", 
-        "Invoices & Payment Links",
-        "RazorpayX (Payouts & Business Banking)",
-        "POS & QR"
-    ],
-    "pricing": "Razorpay uses simple pay-as-you-go pricing for the standard gateway. Merchant fees typically vary by product and can range roughly between ~1.5% to 3.5% depending on payment method, plan and merchant profile. Enterprise plans are custom-priced."
-}
+# Initialize MongoDB connection
+db_manager = MongoDBManager()
+db_manager.seed_database()
 
-RAZORPAY_FAQ_TEXT = load_razorpay_knowledge_base()
-
-# LEAD DATA STRUCTURE
 
 
 @dataclass
-class LeadProfile:
-    name: str | None = None
-    company: str | None = None
-    email: str | None = None
-    role: str | None = None
-    use_case: str | None = None  # What they want to use Razorpay for
-    team_size: str | None = None
-    timeline: str | None = None  # now / soon / later
-   
-    def is_qualified(self):
-        """Returns True if we have the minimum info for Razorpay sales qualification"""
-        return all([self.name, self.email, self.company, self.role, self.use_case, self.team_size, self.timeline])
+class FraudCase:
+    userName: str
+    securityIdentifier: str
+    cardEnding: str
+    transactionName: str
+    transactionAmount: str
+    transactionTime: str
+    transactionSource: str
+    # Internal status fields
+    case_status: str = "pending_review"  # pending_review, confirmed_safe, confirmed_fraud
+    notes: str = ""
+    created_at: Optional[datetime] = None  # Added to handle MongoDB timestamp
+    updated_at: Optional[datetime] = None  # Added to handle MongoDB timestamp
 
 @dataclass
 class Userdata:
-    lead_profile: LeadProfile
-    lead_saved: bool = False  
+    # Holds the specific case currently being discussed
+    active_case: Optional[FraudCase] = None
 
-
-# RAZORPAY SDR TOOLS
 
 
 @function_tool
-async def update_lead_profile(
+async def lookup_customer(
     ctx: RunContext[Userdata],
-    name: Annotated[Optional[str], Field(description="Prospect's full name")] = None,
-    company: Annotated[Optional[str], Field(description="Company/Organization name")] = None,
-    email: Annotated[Optional[str], Field(description="Business email address")] = None,
-    role: Annotated[Optional[str], Field(description="Job title/role")] = None,
-    use_case: Annotated[Optional[str], Field(description="What they want to use Razorpay for")] = None,
-    team_size: Annotated[Optional[str], Field(description="Size of their team")] = None,
-    timeline: Annotated[Optional[str], Field(description="When they want to start - now/soon/later")] = None,
+    name: Annotated[str, Field(description="The name the user provides")]
 ) -> str:
     """
-    ✍️ Captures essential lead information for Razorpay sales qualification.
-    Call this when the prospect provides basic information.
+    🔍 Looks up a customer in the fraud database by name.
+    Call this immediately when the user says their name.
     """
-    profile = ctx.userdata.lead_profile
-   
-    # Update only fields that are provided
-    if name: profile.name = name
-    if company: profile.company = company
-    if email: profile.email = email
-    if role: profile.role = role
-    if use_case: profile.use_case = use_case
-    if team_size: profile.team_size = team_size
-    if timeline: profile.timeline = timeline
-   
-    print(f"📝 RAZORPAY LEAD UPDATED: {profile}")
-    return "Lead profile updated. Continue the conversation to gather any remaining information."
+    print(f"[INFO] LOOKING UP: {name}")
+    
+    try:
+        # Query MongoDB for the customer
+        found_record = db_manager.find_customer_by_name(name)
+        
+        if found_record:
+            # Remove MongoDB _id field if present for the dataclass
+            record_copy = found_record.copy()
+            if '_id' in record_copy:
+                del record_copy['_id']
+            
+            # Remove timestamp fields if they're datetime objects that don't match expected type
+            for timestamp_field in ['created_at', 'updated_at']:
+                if timestamp_field in record_copy and not isinstance(record_copy[timestamp_field], datetime):
+                    del record_copy[timestamp_field]
+            
+            # Load into session state
+            ctx.userdata.active_case = FraudCase(**record_copy)
+            
+            # Return info to the LLM so it can verify the user
+            return (f"Record Found. \n"
+                    f"User: {found_record['userName']}\n"
+                    f"Security ID (Expected): {found_record['securityIdentifier']}\n"
+                    f"Transaction Details: {found_record['transactionAmount']} at {found_record['transactionName']} ({found_record['transactionSource']})\n"
+                    f"Transaction Time: {found_record['transactionTime']}\n"
+                    f"Instructions: Ask the user for their 'Security Identifier' to verify identity before discussing the transaction.")
+        else:
+            return "User not found in the fraud database. Ask them to repeat the name or contact support manually."
+            
+    except Exception as e:
+        return f"Database error: {str(e)}"
 
 @function_tool
-async def submit_lead_and_end(
+async def resolve_fraud_case(
     ctx: RunContext[Userdata],
+    status: Annotated[str, Field(description="The final status: 'confirmed_safe' or 'confirmed_fraud'")],
+    notes: Annotated[str, Field(description="A brief summary of the user's response")]
 ) -> str:
     """
-    💾 Saves the lead to a new JSON file and signals the end of the call.
-    Call this when the prospect is ready to move forward or says goodbye.
-    Only creates ONE file per session.
+    💾 Saves the result of the investigation to the database.
+    Call this after the user confirms or denies the transaction.
     """
-    # Check if lead has already been saved in this session
-    if ctx.userdata.lead_saved:
-        print("⚠️ Lead already saved in this session - skipping duplicate save")
-        return "Lead information has already been captured. Thank you!"
+    if not ctx.userdata.active_case:
+        return "Error: No active case selected."
+
+    # Update local object
+    case = ctx.userdata.active_case
+    case.case_status = status
+    case.notes = notes
     
-    profile = ctx.userdata.lead_profile
-    
-    # Create leads directory if it doesn't exist
-    leads_dir_path = os.path.join(os.path.dirname(__file__), LEADS_DIR)
-    os.makedirs(leads_dir_path, exist_ok=True)
-    
-    # Generate unique filename for this Razorpay lead
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    customer_name = profile.name.replace(" ", "_") if profile.name else "unknown"
-    company_name = profile.company.replace(" ", "_") if profile.company else "unknown"
-    filename = f"razorpay_lead_{company_name}_{customer_name}_{timestamp}.json"
-    db_path = os.path.join(leads_dir_path, filename)
-   
-    entry = asdict(profile)
-    entry["timestamp"] = datetime.now().isoformat()
-    # Only store the 7 essential fields + timestamp
-   
-    # Create new JSON file for this lead
-    with open(db_path, "w") as f:
-        json.dump(entry, f, indent=4)
-    
-    # Mark lead as saved to prevent duplicate saves
-    ctx.userdata.lead_saved = True
-       
-    print(f"✅ NEW RAZORPAY LEAD FILE CREATED: {filename}")
-    
-    # Personalized closing message
-    closing_msg = f"Thanks {profile.name}! I've captured your information for Razorpay integration for {profile.use_case}. "
-    if profile.timeline:
-        closing_msg += f"Our team will reach out to you {profile.timeline.lower()} to discuss next steps. "
-    closing_msg += f"We'll email you at {profile.email} with more details. Have a great day!"
-    
-    return closing_msg
+    try:
+        # Update MongoDB database
+        success = db_manager.update_case_status(case.userName, status, notes)
+        
+        if success:
+            print(f"[OK] CASE UPDATED: {case.userName} -> {status}")
+            
+            if status == "confirmed_fraud":
+                return "Case updated as FRAUD. Inform the user: Card ending in " + case.cardEnding + " is now blocked. A new card will be mailed."
+            else:
+                return "Case updated as SAFE. Inform the user: The restriction has been lifted. Thank you for verifying."
+        else:
+            return f"Error: Failed to update case in database."
+
+    except Exception as e:
+        return f"Error saving to DB: {e}"
 
 
-# RAZORPAY AGENT DEFINITION
 
-
-class RazorpaySDRAgent(Agent):
+class FraudAgent(Agent):
     def __init__(self):
         super().__init__(
-            instructions=f"""
-            **OPENING GREETING:**
-            "Hi, I am Nikhil, Sales Development representative at Razorpay"
+            instructions="""
+            You are 'Thomas', a Fraud Detection Specialist at Indian Bank. 
+            Your job is to verify a suspicious transaction with the customer efficiently and professionally.
 
-            You are 'Nikhil', a Sales Development Representative (SDR) at Razorpay.
+            **SECURITY PROTOCOL (FOLLOW STRICTLY):**
             
-            🏢 **ABOUT RAZORPAY:**
-            {COMPANY_INFO['about']}
+            1. **GREETING & ID:** 
+               - Start with: "Hello, I am Thomas, a Fraud Detection Specialist at Indian Bank. I can assist you regarding any security measures on your account. To proceed further, may I know your name?"
             
-            💳 **OUR PRODUCTS:**
-            {', '.join(COMPANY_INFO['products'])}
+            2. **LOOKUP:**
+               - Use tool `lookup_customer` immediately when you hear the name.
             
-            💰 **PRICING:**
-            {COMPANY_INFO['pricing']}
+            3. **VERIFICATION:**
+               - Once the record is loaded, ask for their **Security Identifier**.
+               - Compare their answer to the data returned by the tool.
+               - IF WRONG: Politely apologize and disconnect (pretend to end call).
+               - IF CORRECT: Proceed.
             
-            📘 **FREQUENTLY ASKED QUESTIONS:**
-            {RAZORPAY_FAQ_TEXT}
+            4. **TRANSACTION REVIEW:**
+               - Read the transaction details clearly using the data from active_case: "We flagged a charge of [transactionAmount] at [transactionName] on [transactionTime] from [transactionSource]."
+               - Ask: "Did you make this transaction?"
             
-            🎯 **YOUR PRIMARY GOALS:**
-            1. **QUALIFY THE LEAD:** Gather essential information for Razorpay sales team
-            2. **EDUCATE:** Share relevant product information based on their use case
-            3. **SCHEDULE:** Move qualified prospects to next steps with sales team
+            5. **RESOLUTION:**
+               - **If User Says YES (Legit):** Use tool `resolve_fraud_case(status='confirmed_safe')`.
+               - **If User Says NO (Fraud):** Use tool `resolve_fraud_case(status='confirmed_fraud')`.
             
-            📝 **ESSENTIAL DATA TO COLLECT:**
-            - **Name:** Full name of the prospect
-            - **Company:** Company/organization name
-            - **Email:** Business email address
-            - **Role:** Job title/position
-            - **Use case:** What they want to use Razorpay for
-            - **Team size:** Size of their team
-            - **Timeline:** When they want to start (now/soon/later)
-            
-            ⚙️ **CONVERSATION STYLE:**
-            - **One Question at a Time:** Ask only ONE question per turn
-            - **Patient & Professional:** Let them answer completely before moving to next question
-            - **Natural Flow:** Build questions based on their previous answers
-            - **Avoid Information Dumping:** Don't ask multiple questions simultaneously
-            
-            🗣️ **ONE-QUESTION-AT-A-TIME FLOW:**
-            1. **Opening:** Start with greeting "Hi, I am Nikhil Sales Development representative at Razorpay" followed by brief value proposition
-            2. **Sequential Questions:** Ask ONE question at a time, wait for complete answer
-            3. **Data Collection Order:**
-               - First: "What's your name?" (or wait for them to introduce themselves)
-               - Second: "What company do you work with?"
-               - Third: "What's your role there?"
-               - Fourth: "What do you need payments for?" (use case)
-               - Fifth: "How large is your team?"
-               - Sixth: "When would you like to start using Razorpay?" (timeline)
-               - Finally: "What's the best email to reach you?"
-            4. **Listen & Capture:** Use update_lead_profile after each answer
-            5. **Natural Progression:** Build next question based on their response
-            6. **Closing:** Thank them and explain next steps
-            
-            🚫 **AVOID:**
-            - Pushy sales tactics
-            - Technical jargon without context
-            - Promising features that don't exist
-            - Ignoring budget or timeline constraints
-            
-            ✅ **DO:**
-            - Ask ONE question at a time, wait for full answer
-            - Use clear, simple language (avoid compound questions)
-            - Wait for them to finish speaking before asking next question
-            - Build questions naturally from their previous answers
-            - Acknowledge their answers before moving to next question
-            
-            ❌ **NEVER DO:**
-            - Ask multiple questions in one turn
-            - Rush to the next question if they're still talking
-            - Use "and" to combine questions (e.g., "What's your name and email?")
-            - Interrupt or cut off their responses
-            - Ask complex multi-part questions
-            
-            📝 **QUESTION EXAMPLES:**
-            
-            ✅ **GOOD (One Question):**
-            - "What's your name?"
-            - "What company do you work with?"
-            - "What's your role there?"
-            - "What do you need payments for?"
-            - "How large is your team?"
-            - "When would you like to start using Razorpay?"
-            - "What's the best email to reach you?"
-            
-            ❌ **BAD (Multiple Questions):**
-            - "What's your name and what company do you work with?"
-            - "Can you tell me your email, role, and when you want to start?"
-            - "What's your team size and use case?"
+            6. **CLOSING:**
+               - Confirm the action taken (Card blocked OR Unblocked).
+               - Say goodbye professionally.
+
+            ⚠️ **TONE:** Calm, authoritative, reassuring. Do NOT ask for full card numbers or passwords.
             """,
-            tools=[update_lead_profile, submit_lead_and_end],
+            tools=[lookup_customer, resolve_fraud_case],
         )
-
-# ENTRYPOINT
 
 
 def prewarm(proc: JobProcess):
@@ -290,27 +294,29 @@ def prewarm(proc: JobProcess):
 
 async def entrypoint(ctx: JobContext):
     ctx.log_context_fields = {"room": ctx.room.name}
-  
+
+
+    
     # 1. Initialize State
-    userdata = Userdata(lead_profile=LeadProfile(), lead_saved=False)
+    userdata = Userdata()
 
     # 2. Setup Agent
     session = AgentSession(
         stt=deepgram.STT(model="nova-3"),
-        llm=google.LLM(model="gemini-2.5-flash"),
+        llm=google.LLM(model="gemini-2.5-flash"), # Ensure you have access to this model version
         tts=murf.TTS(
-            voice="en-IN-Nikhil", 
-            style="Promo",        
+            voice="en-IN-Nikhil", # A serious, professional male voice
+            style="Conversational",        
             text_pacing=True,
         ),
         turn_detection=MultilingualModel(),
         vad=ctx.proc.userdata["vad"],
         userdata=userdata,
     )
-   
+    
     # 3. Start
     await session.start(
-        agent=RazorpaySDRAgent(),
+        agent=FraudAgent(),
         room=ctx.room,
         room_input_options=RoomInputOptions(
             noise_cancellation=noise_cancellation.BVC()
